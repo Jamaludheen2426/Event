@@ -142,12 +142,12 @@ const PLANS = [
 ];
 
 /* ─── HOOK ─────────────────────────────────────────────── */
-function useCountUp(target, duration = 2200) {
+function useCountUp(target :number, duration:number = 2200) {
   const [count, setCount] = useState(0);
   useEffect(() => {
-    let raf;
+    let raf: number;
     const start = performance.now();
-    const animate = (now) => {
+    const animate = (now: number) => {
       const elapsed = now - start;
       const progress = Math.min(elapsed / duration, 1);
       const ease = 1 - Math.pow(1 - progress, 4);
@@ -167,7 +167,7 @@ export default function LandingPage() {
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [registered, setRegistered] = useState([]);
+  const [registered, setRegistered] = useState<number[]>([]);
 
   const eventsCount = useCountUp(500);
   const attendeesCount = useCountUp(12000);
